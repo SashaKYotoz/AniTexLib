@@ -9,10 +9,12 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.sashakyotoz.anitexlib.api.client.AniTexLibClientRegs;
+import net.sashakyotoz.anitexlib.api.client.fx.FxRenderTypes;
 import net.sashakyotoz.anitexlib.api.client.particle.ParticleModelRegistry;
 import net.sashakyotoz.anitexlib.api.client.particle.custom.*;
 import net.sashakyotoz.anitexlib.api.client.render.shader.ShaderHandler;
 import net.sashakyotoz.anitexlib.api.common.AniTexLibRegs;
+import net.sashakyotoz.anitexlib.client.fx.FxDevSamples;
 import net.sashakyotoz.anitexlib.platform.NeoForgeRenderTypeRegistrar;
 
 @EventBusSubscriber(value = Dist.CLIENT)
@@ -20,7 +22,11 @@ public class AniTexLibNeoForgeClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> AniTexLibClientRegs.Types.registerTypes(new NeoForgeRenderTypeRegistrar()));
+        event.enqueueWork(() -> {
+            AniTexLibClientRegs.Types.registerTypes(new NeoForgeRenderTypeRegistrar());
+            FxRenderTypes.registerTypes(new NeoForgeRenderTypeRegistrar());
+        });
+        FxDevSamples.registerIfDevelopment();
     }
 
     @SubscribeEvent
@@ -47,5 +53,8 @@ public class AniTexLibNeoForgeClient {
         event.registerSpriteSet(AniTexLibRegs.Particles.WAVE_LIKE_PARTICLE, WaveLikeParticle::provider);
         event.registerSpriteSet(AniTexLibRegs.Particles.CIRCLE_LIKE_PARTICLE, CircleLikeParticle::provider);
         event.registerSpriteSet(AniTexLibRegs.Particles.CUBE_LIKE_PARTICLE, CubeLikeParticle::provider);
+        event.registerSpriteSet(AniTexLibRegs.Particles.GROUND_FLASH_PARTICLE, GroundFlashParticle::provider);
+        event.registerSpriteSet(AniTexLibRegs.Particles.VIBRATION_LIKE_PARTICLE, VibrationLikeParticle::provider);
+        event.registerSpriteSet(AniTexLibRegs.Particles.BURST_LIKE_PARTICLE, BurstLikeParticle::provider);
     }
 }

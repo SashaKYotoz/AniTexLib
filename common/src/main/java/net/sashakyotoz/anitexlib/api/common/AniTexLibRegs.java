@@ -7,7 +7,10 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.sashakyotoz.anitexlib.Constants;
+import net.sashakyotoz.anitexlib.api.client.particle.options.BurstLikeParticleOption;
 import net.sashakyotoz.anitexlib.api.client.particle.options.CircleParticleOption;
+import net.sashakyotoz.anitexlib.api.client.particle.options.GroundFlashParticleOption;
+import net.sashakyotoz.anitexlib.api.client.particle.options.VibrationLikeParticleOption;
 import net.sashakyotoz.anitexlib.api.client.particle.options.ColorableParticleOption;
 import net.sashakyotoz.anitexlib.api.client.particle.options.WaveParticleOption;
 import net.sashakyotoz.anitexlib.api.common.texture.TextureAnimator;
@@ -24,6 +27,9 @@ public class AniTexLibRegs {
         public static final ParticleType<WaveParticleOption> WAVE_LIKE_PARTICLE = create(true, particle -> WaveParticleOption.CODEC, type -> WaveParticleOption.STREAM_CODEC);
         public static final ParticleType<CircleParticleOption> CIRCLE_LIKE_PARTICLE = create(true, particle -> CircleParticleOption.CODEC, type -> CircleParticleOption.STREAM_CODEC);
         public static final ParticleType<ColorableParticleOption> CUBE_LIKE_PARTICLE = create(true, particle -> ColorableParticleOption.CODEC, type -> ColorableParticleOption.STREAM_CODEC);
+        public static final ParticleType<GroundFlashParticleOption> GROUND_FLASH_PARTICLE = create(true, particle -> GroundFlashParticleOption.CODEC, type -> GroundFlashParticleOption.STREAM_CODEC);
+        public static final ParticleType<VibrationLikeParticleOption> VIBRATION_LIKE_PARTICLE = create(true, particle -> VibrationLikeParticleOption.CODEC, type -> VibrationLikeParticleOption.STREAM_CODEC);
+        public static final ParticleType<BurstLikeParticleOption> BURST_LIKE_PARTICLE = create(true, particle -> BurstLikeParticleOption.CODEC, type -> BurstLikeParticleOption.STREAM_CODEC);
 
         public static <T extends ParticleOptions> ParticleType<T> create(boolean pOverrideLimiter, Function<ParticleType<T>, MapCodec<T>> pDeserializer, final Function<ParticleType<T>, StreamCodec<? super RegistryFriendlyByteBuf, T>> pCodecFactory) {
             return new ParticleType<T>(pOverrideLimiter) {
@@ -45,6 +51,9 @@ public class AniTexLibRegs {
             registrar.accept(Constants.makeId("wave_like"), WAVE_LIKE_PARTICLE);
             registrar.accept(Constants.makeId("circle_like"), CIRCLE_LIKE_PARTICLE);
             registrar.accept(Constants.makeId("cube_like"), CUBE_LIKE_PARTICLE);
+            registrar.accept(Constants.makeId("ground_flash"), GROUND_FLASH_PARTICLE);
+            registrar.accept(Constants.makeId("vibration_like"), VIBRATION_LIKE_PARTICLE);
+            registrar.accept(Constants.makeId("burst_like"), BURST_LIKE_PARTICLE);
         }
     }
 }
