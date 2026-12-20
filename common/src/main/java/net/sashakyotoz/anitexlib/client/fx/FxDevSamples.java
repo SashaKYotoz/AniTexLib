@@ -27,12 +27,10 @@ public class FxDevSamples {
     private static final int CORONA = 0xD7B8FF;
     private static final int SHADOW = 0x1A0B2E;
     private static final ResourceLocation ZOMBIE_TEXTURE = new ResourceLocation("minecraft", "textures/entity/zombie/zombie.png");
-    private static final ResourceLocation OVERLAY_TEXTURE = new ResourceLocation("minecraft", "textures/misc/pumpkinblur.png");
 
     public static void registerIfDevelopment() {
         if (Services.PLATFORM.isDevelopmentEnvironment()) {
             EntityFxRegistry.register(EntityType.ARMOR_STAND, FxDevSamples::render);
-            ScreenOverlays.register(OVERLAY_TEXTURE, (minecraft, partialTick) -> minecraft.player != null && minecraft.player.isShiftKeyDown() ? 0.6F : 0.0F);
         }
     }
 

@@ -1,5 +1,6 @@
 package net.sashakyotoz.anitexlib.mixin;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import net.minecraft.client.Camera;
@@ -31,14 +32,27 @@ public abstract class ParticleEngineMixin {
     @Inject(method = "render", at = @At("TAIL"))
     private void renderCustomParticles(PoseStack poseStack, MultiBufferSource.BufferSource buffer, LightTexture lightTexture, Camera camera, float partialTicks, CallbackInfo ci) {
         Queue<Particle> queue = this.particles.get(GlowingParticleRenderType.INSTANCE);
-        if (queue != null && !queue.isEmpty()) {
-            Tesselator tesselator = Tesselator.getInstance();
+        if (queue == null || queue.isEmpty())
+            return;
 
-            GlowingParticleRenderType.INSTANCE.begin(tesselator.getBuilder(), this.textureManager);
-            for (Particle particle : queue)
-                particle.render(tesselator.getBuilder(), camera, partialTicks);
+        lightTexture.turnOnLightLayer();
+        RenderSystem.enableDepthTest();
+        PoseStack modelViewStack = RenderSystem.getModelViewStack();
+        modelViewStack.pushPose();
+        modelViewStack.mulPoseMatrix(poseStack.last().pose());
+        RenderSystem.applyModelViewMatrix();
 
-            GlowingParticleRenderType.INSTANCE.end(tesselator);
-        }
+        Tesselator tesselator = Tesselator.getInstance();
+        GlowingParticleRenderType.INSTANCE.begin(tesselator.getBuilder(), this.textureManager);
+        for (Particle particle : queue)
+            particle.render(tesselator.getBuilder(), camera, partialTicks);
+        GlowingParticleRenderType.INSTANCE.end(tesselator);
+
+        modelViewStack.popPose();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.depthMask(true);
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableBlend();
+        lightTexture.turnOffLightLayer();
     }
 }
