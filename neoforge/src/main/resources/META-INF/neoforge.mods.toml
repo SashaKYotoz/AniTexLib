@@ -8,6 +8,10 @@ displayName = "${mod_name}"
 logoFile = "${mod_id}.png"
 authors = "${mod_author}"
 description = '''${description}'''
+[[mixins]]
+config = "anitexlib.mixins.json"
+[[mixins]]
+config = "anitexlib.neoforge.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 mandatory = true

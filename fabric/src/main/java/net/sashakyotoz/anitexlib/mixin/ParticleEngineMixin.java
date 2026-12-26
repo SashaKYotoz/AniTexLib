@@ -3,6 +3,7 @@ package net.sashakyotoz.anitexlib.mixin;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.Tesselator;
 import net.minecraft.client.Camera;
 import net.minecraft.client.particle.Particle;
@@ -34,19 +35,24 @@ public abstract class ParticleEngineMixin {
     @Inject(method = "render", at = @At("TAIL"))
     private void renderCustomParticles(LightTexture lightTexture, Camera camera, float partialTicks, CallbackInfo ci) {
         Queue<Particle> queue = this.particles.get(GlowingParticleRenderType.INSTANCE);
-        if (queue != null && !queue.isEmpty()) {
-            Tesselator tesselator = Tesselator.getInstance();
-            BufferBuilder bufferBuilder = GlowingParticleRenderType.INSTANCE.begin(tesselator, this.textureManager);
+        if (queue == null || queue.isEmpty())
+            return;
 
-            if (bufferBuilder != null) {
-                for (Particle particle : queue)
-                    particle.render(bufferBuilder, camera, partialTicks);
-
-                BufferUploader.drawWithShader(bufferBuilder.buildOrThrow());
-                RenderSystem.depthMask(true);
-                RenderSystem.defaultBlendFunc();
-                RenderSystem.disableBlend();
-            }
+        lightTexture.turnOnLightLayer();
+        RenderSystem.enableDepthTest();
+        Tesselator tesselator = Tesselator.getInstance();
+        BufferBuilder bufferBuilder = GlowingParticleRenderType.INSTANCE.begin(tesselator, this.textureManager);
+        if (bufferBuilder != null) {
+            for (Particle particle : queue)
+                particle.render(bufferBuilder, camera, partialTicks);
+            MeshData meshData = bufferBuilder.build();
+            if (meshData != null)
+                BufferUploader.drawWithShader(meshData);
         }
+
+        RenderSystem.depthMask(true);
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableBlend();
+        lightTexture.turnOffLightLayer();
     }
 }
